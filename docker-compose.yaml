@@ -14,10 +14,12 @@ services:
       context: ./server
       dockerfile: Dockerfile
     ports:
-      - 3006:3006
+      - 8080:8080
     environment:
-      MYSQL_HOST: kurbag-database.cvcoj4rml3kh.eu-north-1.rds.amazonaws.com
-      MYSQL_PORT: 3306
-      MYSQL_USER: mrkty
-      MYSQL_PASSWORD: 12345678
-      MYSQL_DATABASE: kurbagdb
+      PORT: 8080
+      MYSQL_HOST: ${MYSQL_HOST}
+      MYSQL_PORT: ${MYSQL_PORT:-3306}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-kurbagdb}
+      SECRET_KEY: ${SECRET_KEY:-change-me}

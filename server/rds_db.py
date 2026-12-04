@@ -4,16 +4,17 @@ Created on Sat Jul 25 13:34:18 2020
 
 @author: hp
 """
+import os
 import textwrap
 
 import pymysql
 
 conn = pymysql.connect(
-    host="kurbagdb.crhbzjj4nyp2.us-east-1.rds.amazonaws.com",  # endpoint link
-    port=3306,  # 3306
-    user="mrkty",  # admin
-    password="12345678",  # adminadmin
-    db="kurbagdb",  # test
+    host=os.environ.get("MYSQL_HOST", "localhost"),
+    port=int(os.environ.get("MYSQL_PORT", 3306)),
+    user=os.environ.get("MYSQL_USER", "root"),
+    password=os.environ.get("MYSQL_PASSWORD", ""),
+    db=os.environ.get("MYSQL_DATABASE", "kurbagdb"),
 )
 
 

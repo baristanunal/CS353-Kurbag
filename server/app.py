@@ -10,12 +10,13 @@ from flask_cors import CORS, cross_origin
 
 app = Flask(__name__)
 
-app.secret_key = 'abcdefgh'
+app.secret_key = os.environ.get('SECRET_KEY', 'change-me')
 
-app.config['MYSQL_HOST'] = 'kurbagdb.crhbzjj4nyp2.us-east-1.rds.amazonaws.com'
-app.config['MYSQL_USER'] = 'mrkty'
-app.config['MYSQL_PASSWORD'] = '12345678'
-app.config['MYSQL_DB'] = 'kurbagdb'
+app.config['MYSQL_HOST'] = os.environ.get('MYSQL_HOST', 'localhost')
+app.config['MYSQL_PORT'] = int(os.environ.get('MYSQL_PORT', 3306))
+app.config['MYSQL_USER'] = os.environ.get('MYSQL_USER', 'root')
+app.config['MYSQL_PASSWORD'] = os.environ.get('MYSQL_PASSWORD', '')
+app.config['MYSQL_DB'] = os.environ.get('MYSQL_DATABASE', 'kurbagdb')
 
 CORS(app)  # Initialize Flask-CORS
 mysql = MySQL(app)

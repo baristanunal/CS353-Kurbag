@@ -17,8 +17,8 @@ RUN pip install flask-cors
 # Copy the project files
 COPY . .
 
-# Expose port 3006
-EXPOSE 3006
+# Expose port 8080
+EXPOSE 8080
 
 # Run the Flask app
 CMD ["python", "app.py"]
